@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Editor from "@monaco-editor/react";
 
-function AddSnippet({ onAdd, editingSnippet }) {
+function AddSnippet({ onAdd, editingSnippet,saveError }) {
   const [title, setTitle] = useState("");
   const [code, setCode] = useState("");
   const [tags, setTags] = useState("");
@@ -53,7 +53,8 @@ function AddSnippet({ onAdd, editingSnippet }) {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+  const 
+  handleSubmit = async (e) => {
     e.preventDefault();
 
     const parsedTags = tags
@@ -98,6 +99,12 @@ function AddSnippet({ onAdd, editingSnippet }) {
               : "Save a reusable piece of code to your collection."}
           </p>
         </div>
+
+        {saveError && (
+    <div className="mb-4 rounded-md border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {saveError}
+    </div>
+)}
 
         {/* Title */}
         <div className="space-y-2">

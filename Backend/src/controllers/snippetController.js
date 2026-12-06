@@ -59,13 +59,22 @@ const createSnippet=async(req,res)=>{
             message:'saved successfully'
         })
 
-    }catch(error){res.status(500).json({
+    }catch(error){
+        console.error("CREATE SNIPPET ERROR",error);
+
+        if(error.name==="ValidationError"){
+            return res.status(400).json({
+                success:false,
+                message:error.message
+            })
+        }
+
+        res.status(500).json({
         
         success:false,
-        message:'enter a valid snippet'
+        message:'Internal server error'
 
     })
-    console.error("CREATE SNIPPET ERROR:", error);
        
 
     }
@@ -111,6 +120,7 @@ const updateSnippet=async(req,res)=>{
 
 const deleteSnippet= async(req,res)=>{
     try{
+        
         const deletedSnippet = await Snippet.findByIdAndDelete(req.params.id);
         if(!deletedSnippet){
             return res.status(404).json({

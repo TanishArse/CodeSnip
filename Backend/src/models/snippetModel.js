@@ -35,6 +35,6 @@ const snippetSchema = new mongoose.Schema({
     },
   },{timestamps:true});
 
-  snippetSchema.index({ owner: 1, title: 1 }, { unique: true });
+//   snippetSchema.index({ owner: 1, title: 1 }, { unique: true });
 const Snippet =mongoose.model("Snippet",snippetSchema);
 export default Snippet;

@@ -7,6 +7,8 @@ import { getSnippets,createSnippet,updateSnippet,deleteSnippet } from "./api/sni
 
 function App() {
   const [snippets,setSnippets]=useState([]);
+  const [saveError, setSaveError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
   
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -29,6 +31,7 @@ const fetchSnippets=async()=>{
 
   // Add or update snippet
   const handleAddSnippet = async (snippet) => {
+    setSaveError("");
     try {
         if (editingSnippet) {
             const updatedSnippet = await updateSnippet(
@@ -57,10 +60,36 @@ const fetchSnippets=async()=>{
         return true;
 
     } catch (error) {
-        console.error(
-            "Failed to save snippet:",
-            error.response?.data || error.message
-        );
+      console.error("Failed to save snippet",error);
+
+      if(error.response){
+        const status=error.response.status;
+
+        switch(status){
+          case 400:
+            setSaveError("Unable to save snippet.check your submitted data.");
+            break;
+
+          case 404:
+            setSaveError("This snippet no longer exists");
+            break;
+          
+          case 409:
+            setSaveError("A snippet with this title already exits.");
+            break;
+
+          default:
+            setSaveError("Something went wrong on our server.");
+
+
+        } 
+      }else if(error.request){
+          setSaveError("Unable to connect to the server. Check connection.")
+
+        }else{
+          setSaveError("Something went wrong.please try again.")
+
+        }
         return false;
     }
 };
@@ -88,26 +117,45 @@ const fetchSnippets=async()=>{
 
 
   // Delete snippet
-  const handleDelete = async(id) => {
-    try{
-       await deleteSnippet(id);
-    setSnippets((prev) =>
-      prev.filter((snippet) => snippet._id !== id)
-    );
-     if (editingSnippet?._id === id) {
-      setEditingSnippet(null);
+  const handleDelete = async (id) => {
+    setDeleteError("");
+
+    try {
+        await deleteSnippet("674abc123456789012345678")
+
+        setSnippets((prev) =>
+            prev.filter((snippet) => snippet._id !== id)
+        );
+
+        if (editingSnippet?._id === id) {
+            setEditingSnippet(null);
+        }
+
+    } catch (error) {
+        console.error("Failed to delete snippet:", error);
+
+        if (error.response) {
+            switch (error.response.status) {
+                case 404:
+                    setDeleteError("This snippet no longer exists.");
+                    break;
+
+                case 400:
+                    setDeleteError("Invalid snippet ID.");
+                    break;
+
+                default:
+                    setDeleteError("Unable to delete snippet. Server error.");
+            }
+
+        } else if (error.request) {
+            setDeleteError("Unable to connect to the server.");
+
+        } else {
+            setDeleteError("Something went wrong. Please try again.");
+        }
     }
-  
-
-
-
-    }catch(error){
-      console.error("failed to delete snippet",
-        error.response?.data||error.message
-      )
-
-    }}
-   
+};
    
   // Edit snippet
   const handleEdit = (snippet) => {
@@ -131,6 +179,7 @@ const fetchSnippets=async()=>{
           <AddSnippet
             onAdd={handleAddSnippet}
             editingSnippet={editingSnippet}
+            saveError={saveError}
           />
         </section>
 
@@ -159,6 +208,7 @@ const fetchSnippets=async()=>{
               snippets={filteredSnippets}
               onDelete={handleDelete}
               onEdit={handleEdit}
+              deleteError={deleteError}
             />
           ) : (
             <div className="flex min-h-48 flex-col items-center justify-center rounded-md border border-dashed border-[#D5D9D3] bg-[#FAFAF8] px-5 py-10 text-center">
