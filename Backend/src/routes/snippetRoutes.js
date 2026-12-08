@@ -1,15 +1,22 @@
+import { Router } from "express";
 
-import express from "express";
+import {
+    getAllSnippets,
+    getSingleSnippet,
+    createSnippet,
+    updateSnippet,
+    deleteSnippet
+} from "../controllers/snippetController.js";
 
-import { getAllSnippets ,getSingleSnippet,createSnippet,updateSnippet,deleteSnippet} from "../controllers/snippetController.js";
-const router= express.Router();
+const router = Router();
 
-router.get("/",getAllSnippets);
+router.route("/")
+    .get(getAllSnippets)
+    .post(createSnippet);
 
-router.post("/",createSnippet);
+router.route("/:id")
+    .get(getSingleSnippet)
+    .put(updateSnippet)
+    .delete(deleteSnippet);
 
-router.put("/:id", updateSnippet);
-router.delete("/:id",deleteSnippet);
-router.get("/:id",getSingleSnippet);
-export default router;
-
+export { router as snippetRouter };
