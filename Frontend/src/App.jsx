@@ -9,8 +9,6 @@ function App() {
   const [snippets,setSnippets]=useState([]);
   const [saveError, setSaveError] = useState("");
   const [deleteError, setDeleteError] = useState("");
-  
-
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState("All");
   const [editingSnippet, setEditingSnippet] = useState(null);
@@ -121,7 +119,7 @@ const fetchSnippets=async()=>{
     setDeleteError("");
 
     try {
-        await deleteSnippet("674abc123456789012345678")
+        await deleteSnippet(id)
 
         setSnippets((prev) =>
             prev.filter((snippet) => snippet._id !== id)

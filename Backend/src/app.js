@@ -3,6 +3,7 @@ import {snippetRouter} from "./routes/snippetRoutes.js"
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import errorMiddleware from "./middlewares/error.middleware.js";
+import {ApiError} from "./utils/apiError.js";
 
 const app = express();
 

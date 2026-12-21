@@ -3,7 +3,7 @@ import {ApiError} from "../utils/apiError.js";
 
 // GET all snippets
 const getAllSnippets = async (req, res) => {
-    const snippets = await Snippet.find();
+    const snippets = await Snippet.find().sort({ createdAt: -1 });;
 
     res.status(200).json({
         success: true,
@@ -62,7 +62,7 @@ const updateSnippet = async (req, res) => {
         id,
         req.body,
         {
-            new: true,
+            returnDocument:"after",
             runValidators: true
         }
     );
