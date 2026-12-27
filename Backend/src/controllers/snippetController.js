@@ -1,5 +1,5 @@
 import Snippet  from "../models/snippetModel.js";
-import {ApiError} from "../utils/apiError.js";
+import ApiError from "../utils/apiError.js";
 
 // GET all snippets
 const getAllSnippets = async (req, res) => {

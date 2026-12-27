@@ -47,5 +47,30 @@ const loginUser= async(req,res)=>{
      await existingUser.save({ validateBeforeSave: false });
 
 
+     const cookieOptions={
+        httpOnly:true,
+        secure:true,
+        sameSite:"lax"
+     }
+
+     return res.status(200)
+     .cookie("accessToken",accessToken,{...cookieOptions,maxAge:15*60*1000})
+     .cookie("refreshToken",refreshToken,{...cookieOptions,maxAge:7*24*60*60})
+     .json({
+        success:true,
+        message:"User logged in successfully",
+        data:{
+            _id:existingUser._id,
+            email:existingUser.email
+        }
+     })
+
 }
-export default {registerUser,loginUser};
+
+const logoutUser=async(req,res)=>{
+    await User.findByIdand
+
+
+
+}
+export default {registerUser,loginUser,logoutUser};
