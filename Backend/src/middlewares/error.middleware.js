@@ -1,4 +1,5 @@
 const errorMiddleware = (err, req, res, next) => {
+    console.error("EXACT ERROR STACK:", err.stack); 
     let statusCode = err.statusCode || 500;
     let message = err.message || "Internal Server Error";
     let errors = err.errors || [];
