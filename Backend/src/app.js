@@ -8,7 +8,7 @@ import ApiError from "./utils/apiError.js";
 
 const app = express();
 
-app.use(cors({origin:process.env.CORS_ORIGIN}));
+app.use(cors({origin:process.env.CORS_ORIGIN, credentials: true}));
 app.use(express.json({limit:"16kb"}));
 app.use(express.urlencoded({extended:true}))
 
